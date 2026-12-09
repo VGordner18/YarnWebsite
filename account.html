@@ -9,7 +9,6 @@ Last update: 11/18
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Account</title>
     <link rel="stylesheet" href="styles/style.css">
-    <script src="javascript/script.js" defer></script>
 </head>
 <body>
     <!-- Navigation Bar -->
@@ -36,48 +35,61 @@ Last update: 11/18
         <hr>
     </nav>
 
-    <!-- Body -->
+ <!-- Body -->
     <main class="account-page">
         <div class="account-card">
+            <!-- Header with Top-Right Log Out -->
             <div class="account-header">
-                <div class="avatar-upload-box">
-                    <img src="images/circle-user.png" alt="Profile icon" id="account-avatar-img" class="account-avatar">
-                    <label for="avatar-input" class="avatar-upload-btn">Change Photo</label>
-                    <input type="file" id="avatar-input" accept="image/*" hidden>
+                <div class="account-header-left">
+                    <div class="avatar-upload-box">
+                        <img src="images/circle-user.png" alt="Profile icon" id="account-avatar-img" class="account-avatar">
+                        <label for="avatar-input" class="avatar-upload-btn">Change Photo</label>
+                        <input type="file" id="avatar-input" accept="image/*" hidden>
+                    </div>
+                    <div>
+                        <h1 id="account-greeting">My Account</h1>
+                        <p id="account-email-display" class="account-subtext"></p>
+                    </div>
                 </div>
-                <div>
-                    <h1 id="account-greeting">My Account</h1>
-                    <p id="account-email-display" class="account-subtext"></p>
-                </div>
+                <button type="button" id="logout-btn" class="logout-button">Log Out</button>
             </div>
-
 
             <!-- Quick Links to User Sections -->
             <div class="account-shortcuts">
                 <a href="patterns.html" class="shortcut-pill">My Patterns</a>
                 <a href="projects.html" class="shortcut-pill">My WIPs</a>
                 <a href="stash.html" class="shortcut-pill">My Stash</a>
+                <a href="tools.html" class="shortcut-pill">My Tools</a>
             </div>
 
-            <!-- Edit Profile Form -->
-            <form class="account-form" id="account-form">
+            <p id="auth-message" class="auth-message"></p>
+
+            <!-- Section 1: Profile Form -->
+            <form class="account-form account-section" id="account-form">
+                <h2 class="section-heading">Profile Information</h2>
                 <label for="account-name">Display Name</label>
                 <input type="text" id="account-name" name="name" required>
 
-                <label for="account-new-password">New Password (leave blank to keep current)</label>
-                <input type="password" id="account-new-password" name="newPassword" minlength="6" placeholder="••••••••">
+                <button type="submit" class="submit-button">Save Profile</button>
+            </form>
 
-                <p id="auth-message" class="auth-message"></p>
-
-                <div class="account-actions">
-                    <button type="submit" class="submit-button">Save Changes</button>
-                    <button type="button" id="logout-btn" class="logout-button">Log Out</button>
+            <!-- Section 2: Security & Password -->
+            <form class="account-form account-section security-section" id="password-form">
+                <h2 class="section-heading">Security</h2>
+                <label for="account-new-password">New Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="account-new-password" name="newPassword" minlength="6" placeholder="At least 6 characters" required>
+                    <button type="button" id="toggle-password-btn" class="toggle-password-btn">Show</button>
                 </div>
+
+                <button type="submit" class="submit-button secondary-btn">Update Password</button>
             </form>
         </div>
     </main>
 <footer>
     <p>&copy; 2026 V Gordner</p>
 </footer>
+    <script src="javascript/supabase-config.js"></script>
+    <script src="javascript/script.js"></script>
 </body>
 </html>

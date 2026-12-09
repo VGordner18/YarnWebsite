@@ -492,6 +492,41 @@ textarea {
     color: #e85d75;
 }
 
+/* Password Input + Matching Pill Toggle Button */
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 5.25rem;
+}
+
+.toggle-password-btn {
+    position: absolute;
+    right: 0.65rem;
+    background-color: #fdf6ee;
+    border: 1.5px solid #000;
+    border-radius: 20px;
+    color: #000;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0.3rem 0.85rem;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.toggle-password-btn:hover {
+    background-color: #f3e5d4;
+}
+
+.toggle-password-btn:active {
+    transform: scale(0.96);
+}
+
 /* Profile Photo Upload */
 .avatar-upload-box {
     display: flex;
@@ -651,6 +686,47 @@ footer {
     .signup-link {
         margin-top: 10px;
     }
+
+        /* Account Page Mobile */
+    .account-page {
+        padding: 15px;
+    }
+
+    .account-card {
+        padding: 20px;
+    }
+
+    .account-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+
+    .account-header-left {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.75rem;
+    }
+
+    .account-header .logout-button {
+        width: 100%;
+    }
+
+    .account-shortcuts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .shortcut-pill {
+        text-align: center;
+        justify-content: center;
+    }
+
+    .account-form .submit-button {
+        width: 100%;
+    }
+
 
 }
 
