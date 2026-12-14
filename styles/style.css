@@ -48,7 +48,7 @@ nav a{
 }
 
 .nav-logo img {
-    width: 175px;
+    width: 230px;
     height: auto;
     display: block;
 }
@@ -150,7 +150,7 @@ display: none;
     height: auto;
     border-radius: 18px;
     object-fit: cover;
-    box-shadow: 0 10px 26px rgba(92, 64, 51, 0.1);
+
 }
 
 /* Home page feature cards */
@@ -213,7 +213,6 @@ display: none;
     display: flex;
     justify-content: center;
     align-items: center;
-    background-image: url('../images/yarn-background.png');
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
@@ -221,25 +220,37 @@ display: none;
     box-sizing: border-box;
 }
 
-.login-container {
+.login-container,
+.signup-container {
+    position: relative; 
     background: white;
     padding: 40px;
     border-radius: 12px;
-    width: 40%;
+    width: 90%;
+    max-width: 480px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
     box-sizing: border-box;
     text-align: center;
 }
 
-.signup-container {
-    background: white;
-    padding: 40px;
-    border-radius: 12px;
-    width: 40%;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-    box-sizing: border-box;
-    text-align: center;
+.cat-top {
+    display: none;
+    position: absolute;
+    bottom: calc(100% - 4px); 
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;           
+    pointer-events: none;
 }
+/* Peeking cat on the left edge */
+.cat-left {
+    position: absolute;
+    right: calc(100% - 1px); 
+    top: 50%;
+    transform: translateY(-50%);
+    width: 260px;  
+}
+
 
 .circle-form {
     width: 100%;
@@ -366,6 +377,34 @@ input, textarea {
     box-sizing: border-box;
     font-size: 1rem;
 }
+.support-intro h1 {
+    padding: 0 0 12px;
+    margin-bottom: 16px;
+
+}
+
+.support-block {
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.support-block:last-child {
+    margin-bottom: 0;
+}
+
+.support-block h2 {
+    font-weight: normal;
+    color: #e85d75;
+    text-align: center;
+    padding: 0;
+    margin-bottom: 6px;
+}
+
+.support-block p {
+    font-size: 1rem;
+    line-height: 1.55;
+}
+
 .submit-button {
     background-color: #000;
     color: #fff;
@@ -385,6 +424,13 @@ input, textarea {
 
 textarea {
     resize: vertical;
+}
+
+.kittyicon {
+    display: block;
+    margin: 20px auto;
+    width: 250px;
+    height: auto;
 }
 
 /* Account Page */
@@ -569,6 +615,491 @@ textarea {
     object-fit: cover;
 }
 
+/* === Sort Bar (Patterns Page) === */
+.sort-bar {
+    width: 100%;
+    background-color: #fdf6ee;
+}
+
+.sort-bar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.sort-options {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    font-size: 1.1rem;
+    color: #000;
+}
+
+.sort-btn {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    color: #000;
+    cursor: pointer;
+    padding: 4px 2px;
+}
+
+.sort-btn:hover {
+    color: #e85d75;
+}
+
+.sort-btn.active {
+    font-weight: bold;
+    border-bottom: 2px solid #000;
+}
+
+.sort-bar hr {
+    width: 100%;
+    border: none;
+    border-top: 1px solid #000;
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-primary {
+    background-color: #e85d75;
+    border: 1px solid #e85d75;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: #d44a62;
+    border-color: #d44a62;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 1px solid #999;
+    color: #2c2420;
+}
+
+.btn-secondary:hover {
+    background-color: #fbe4e8;
+    border-color: #e85d75;
+    color: #e85d75;
+}
+
+.patterns-status {
+    text-align: center;
+    padding: 40px 20px;
+    color: #5c504a;
+    font-size: 1rem;
+}
+
+/* === Patterns Grid (2-Column Mockup Layout) === */
+main.patterns-page {
+justify-content: flex-start;
+    width: 100%;
+    padding: 0;
+}
+
+.patterns-grid {
+display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px 60px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 36px 40px;
+}
+
+.pattern-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.pattern-square-link {
+    flex-shrink: 0;
+    display: block;
+}
+
+.pattern-square-img,
+.pattern-square-placeholder {
+    width: 145px;
+    height: 145px;
+    border-radius: 10px;
+    object-fit: cover;
+    display: block;
+}
+
+.pattern-square-placeholder {
+    background-color: #cbd3dc;
+}
+
+.pattern-item-info h3 {
+    font-size: 1.35rem;
+    font-weight: normal;
+    margin-bottom: 10px;
+    color: #000;
+}
+
+.pattern-title-link {
+    color: #000;
+    text-decoration: none;
+}
+
+.pattern-title-link:hover {
+    color: #e85d75;
+}
+
+.pattern-specs {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: #111;
+}
+
+.item-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 12px;
+}
+
+.item-actions button {
+    background: none;
+    border: none;
+    font-size: 0.85rem;
+    color: #666;
+    cursor: pointer;
+    padding: 0;
+}
+
+.item-actions .edit-btn:hover {
+    color: #000;
+    text-decoration: underline;
+}
+
+.item-actions .delete-btn:hover {
+    color: #d93025;
+    text-decoration: underline;
+}
+
+/* === Add / Edit Pattern Modal === */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(44, 36, 32, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-overlay.hidden {
+    display: none;
+}
+
+.modal-content {
+    background-color: #fffcf8;
+    border: 1px solid #eadcd0;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(92, 64, 51, 0.18);
+    width: 100%;
+    max-width: 540px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px 32px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #eadcd0;
+}
+
+.modal-header h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.6rem;
+    font-weight: normal;
+    color: #2c2420;
+    text-align: left;
+    padding: 0;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    color: #5c504a;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    color: #e85d75;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 14px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+#pattern-form label {
+    text-align: left;
+    margin-top: 0;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #2c2420;
+}
+
+#pattern-form input,
+#pattern-form select,
+#pattern-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #eadcd0;
+    border-radius: 6px;
+    background-color: #fff;
+    color: #2c2420;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+#pattern-form input:focus,
+#pattern-form select:focus,
+#pattern-form textarea:focus {
+    border-color: #e85d75;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* === Single Pattern View Page (Mockup 2) === */
+main.pattern-view-page {
+    justify-content: flex-start;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 28px 40px 48px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: #5c504a;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-link:hover {
+    color: #e85d75;
+}
+
+.pattern-view-card {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+.pattern-view-card.hidden {
+    display: none;
+}
+
+.pattern-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    margin-bottom: 36px;
+}
+
+.gallery-slot-img,
+.gallery-slot-placeholder {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-slot-placeholder {
+    background-color: #cbd3dc;
+}
+
+.pattern-view-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr 240px;
+    gap: 32px;
+    align-items: start;
+}
+
+.pattern-view-left h1 {
+    font-size: 2.3rem;
+    font-weight: normal;
+    color: #000;
+    text-align: left;
+    padding: 0;
+    margin-bottom: 24px;
+}
+
+.description-heading {
+    font-size: 1.15rem;
+    color: #000;
+    margin-top: 10px;
+    margin-bottom: 8px;
+}
+
+.description-body {
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: #333;
+    white-space: pre-wrap;
+}
+
+.pattern-view-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-top: 8px;
+}
+
+.start-project-btn {
+    width: 100%;
+    padding: 14px 24px;
+    background-color: #ff5c5c;
+    color: #000;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.start-project-btn:hover {
+    background-color: #e84c4c;
+    transform: translateY(-2px);
+}
+
+.pdf-link-btn {
+    color: #e85d75;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.pdf-link-btn:hover {
+    text-decoration: underline;
+}
+
+.pattern-pdf-section {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid #eadcd0;
+}
+
+.pattern-pdf-section h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.4rem;
+    font-weight: normal;
+    color: #2c2420;
+    text-align: left;
+    padding: 0;
+    margin-bottom: 14px;
+}
+
+.pattern-pdf-viewer {
+    width: 100%;
+    height: 750px;
+    border: 1px solid #eadcd0;
+    border-radius: 10px;
+    background: #fff;
+}
+/* Pattern View Edit / Delete / Remove File Buttons */
+.view-manage-actions {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.view-manage-actions button {
+    flex: 1;
+    padding: 8px 12px;
+    font-size: 0.88rem;
+}
+
+.btn-danger {
+    background-color: transparent;
+    border: 1px solid #d93025;
+    color: #d93025;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-danger:hover {
+    background-color: #d93025;
+    color: #fff;
+}
+
+.pdf-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.pdf-section-header h2 {
+    margin-bottom: 0;
+}
+
+.remove-file-btn {
+    margin-top: 8px;
+    background: none;
+    border: 1px solid #d93025;
+    color: #d93025;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.remove-file-btn:hover {
+    background-color: #d93025;
+    color: #fff;
+}
 
 /* footer */
 footer {
@@ -582,7 +1113,10 @@ footer {
     /* navbar phone */
     .navbar {
         width: 100%;
-        position: relative;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background-color: #fdf8f2; 
     }
 
     .nav-container {
@@ -679,9 +1213,19 @@ footer {
     }
 
     /* login mobile */
-    .login-container, .signup-container {
-        width: 100%;
+    .login-container,
+    .signup-container {
+        margin-top: 100px;    /* Leaves room above the box for the top cat */
     }
+
+    .cat-left {
+        display: none;
+    }
+
+    .cat-top {
+        display: block;
+    }
+
 
     .signup-link {
         margin-top: 10px;
@@ -725,6 +1269,43 @@ footer {
 
     .account-form .submit-button {
         width: 100%;
+    }
+    .sort-bar-inner {
+        padding: 12px 20px;
+    }
+
+    .sort-options {
+        gap: 16px;
+        font-size: 1rem;
+    }
+
+    main.patterns-page,
+    main.pattern-view-page {
+        padding: 20px;
+    }
+
+    .patterns-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-content {
+        padding: 20px;
+    }
+
+    .pattern-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .pattern-view-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
     }
 
 

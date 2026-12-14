@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Pattern | The Knitty Kitty</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a class="nav-logo" href="index.html"><img src="images/nav-logo.png" alt="logo"></a>
+
+            <button class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="patterns.html" class="active">Patterns</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="stash.html">Stash</a></li>
+                <li><a href="tools.html">Tools</a></li>
+                <li><a href="guides.html">Guides</a></li>
+                <li><a href="support.html">Support</a></li>
+                <li><a href="login.html">Sign In/Sign Up <img src="images/circle-user.png" alt="user"></a></li>
+            </ul>
+        </div>
+        <hr>
+    </nav>
+
+    <main class="pattern-view-page">
+        <a href="patterns.html" class="back-link">← Back to Patterns</a>
+        <div id="pattern-view-status" class="patterns-status">Loading pattern...</div>
+        <article id="pattern-view-content" class="pattern-view-card hidden"></article>
+    </main>
+
+    <!-- Edit Pattern Modal -->
+    <div id="pattern-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Pattern</h2>
+                <button id="close-modal-btn" class="close-btn">&times;</button>
+            </div>
+            <form id="pattern-form">
+                <div class="form-group">
+                    <label for="patternName">Title *</label>
+                    <input type="text" id="patternName" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="patternType">Craft Type</label>
+                        <select id="patternType">
+                            <option value="Knitting">Knit</option>
+                            <option value="Crochet">Crochet</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <input type="text" id="category">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="toolNeeded">Needle/Hook Size</label>
+                        <input type="text" id="toolNeeded">
+                    </div>
+                    <div class="form-group">
+                        <label for="yarnUsed">Yarn Weight</label>
+                        <input type="text" id="yarnUsed">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="yarnAmountNeeded">Yardage/Meterage</label>
+                        <input type="text" id="yarnAmountNeeded">
+                    </div>
+                    <div class="form-group">
+                        <label for="difficulty">Difficulty</label>
+                        <select id="difficulty">
+                            <option value="">Select difficulty...</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" rows="3"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="patternPhoto">Replace/Add Photo</label>
+                        <input type="file" id="patternPhoto" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label for="patternPdf">Replace/Add PDF</label>
+                        <input type="file" id="patternPdf" accept="application/pdf">
+                    </div>
+                </div>
+
+                <p id="form-error" class="auth-message" style="color: #d93025; text-align: left;"></p>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancel-modal-btn" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2026 V Gordner</p>
+    </footer>
+
+    <script src="javascript/supabase-config.js"></script>
+    <script src="javascript/script.js"></script>
+    <script src="javascript/pattern-view.js"></script>
+</body>
+</html>
