@@ -1101,6 +1101,15 @@ main.pattern-view-page {
     color: #fff;
 }
 
+/* WIP section */
+.WIP {
+    text-align: center;
+}
+
+.WIPimage {
+    width: 200px;
+}
+
 /* footer */
 footer {
     font-size: 0.75em;
